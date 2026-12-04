@@ -1,0 +1,63 @@
+.gender-switch {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  width: 100%;
+  border-bottom: 1px solid var(--color-line);
+}
+
+.gender-switch__thumb {
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 50%;
+  height: 2px;
+  border-radius: 2px;
+  background: var(--color-accent);
+  transition: transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+  pointer-events: none;
+}
+
+.gender-switch--w .gender-switch__thumb {
+  transform: translateX(100%);
+}
+
+.gender-switch__option {
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 40px;
+  border: 0;
+  padding: 8px 4px 12px;
+  color: var(--color-muted);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  transition: color 220ms ease;
+}
+
+.gender-switch__option:hover:not(.is-active) {
+  color: var(--color-body);
+}
+
+.gender-switch__option.is-active {
+  color: var(--color-white);
+}
+
+.gender-switch__icon {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  display: block;
+  opacity: 0.7;
+  transition: opacity 220ms ease, color 220ms ease;
+}
+
+.gender-switch__option.is-active .gender-switch__icon {
+  opacity: 1;
+  color: var(--color-accent-soft);
+}

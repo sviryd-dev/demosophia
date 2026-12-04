@@ -1,0 +1,59 @@
+.preview {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-top: 2px;
+}
+
+.portrait__frame {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  width: min(280px, 72%);
+  aspect-ratio: 1;
+  overflow: hidden;
+  border-radius: 18%;
+  border: 3px solid var(--frame);
+  background: var(--bg-pick, #000510);
+  padding: 0;
+  transition:
+    border-color 280ms ease,
+    border-radius 280ms ease,
+    background-color 280ms ease,
+    padding 280ms ease,
+    clip-path 280ms ease;
+}
+
+.portrait__img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  object-position: center bottom;
+}
+
+.portrait__nick {
+  min-height: 1.25em;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+}
+
+.portrait__slogan {
+  min-height: calc(1.35em * 2);
+  color: var(--color-accent-soft);
+  font-size: 12px;
+  line-height: 1.35;
+  text-align: center;
+  max-width: 28ch;
+}
+
+.portrait__meta {
+  color: var(--color-muted);
+  font-size: 10px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-align: center;
+}
+

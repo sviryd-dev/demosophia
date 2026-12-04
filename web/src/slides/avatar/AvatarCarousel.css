@@ -1,0 +1,131 @@
+.avatar-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  min-width: 0;
+}
+
+.avatar-carousel {
+  min-width: 0;
+}
+
+.avatar-carousel__row {
+  display: grid;
+  grid-template-columns: 28px minmax(0, 1fr) 28px;
+  gap: 6px;
+  align-items: center;
+  min-width: 0;
+}
+
+.avatar-carousel__btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--color-accent);
+  cursor: pointer;
+  transition: color 180ms ease, opacity 180ms ease;
+}
+
+.avatar-carousel__btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+.avatar-carousel__btn:hover:not(:disabled) {
+  color: var(--color-accent-soft);
+}
+
+.avatar-carousel__btn:disabled {
+  cursor: not-allowed;
+  opacity: 0.28;
+}
+
+.avatar-carousel__swiper {
+  width: 100%;
+  min-width: 0;
+  margin: 0;
+  padding: 0 14px;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 18px,
+    #000 calc(100% - 18px),
+    transparent
+  );
+}
+
+.avatar-carousel__slide {
+  width: 72px;
+}
+
+.avatar-tile {
+  display: block;
+  width: 72px;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+}
+
+.avatar-tile img {
+  display: block;
+  width: 72px;
+  height: 72px;
+  object-fit: contain;
+  object-position: center bottom;
+  border-radius: 12px;
+  border: 1px solid var(--color-line);
+  background: #050b14;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-user-drag: none;
+  pointer-events: none;
+  transition: border-color 180ms ease;
+}
+
+.avatar-tile.is-active img {
+  border: 1px solid var(--color-accent);
+}
+
+.avatar-tile:focus,
+.avatar-tile:focus-visible {
+  outline: none;
+}
+
+@media (max-width: 560px) {
+  .avatar-carousel__row {
+    grid-template-columns: 26px minmax(0, 1fr) 26px;
+    gap: 4px;
+  }
+
+  .avatar-carousel__btn {
+    width: 26px;
+    height: 26px;
+  }
+
+  .avatar-carousel__swiper {
+    padding: 0 12px;
+  }
+
+  .avatar-carousel__slide,
+  .avatar-tile,
+  .avatar-tile img {
+    width: 64px;
+  }
+
+  .avatar-tile img {
+    height: 64px;
+  }
+}

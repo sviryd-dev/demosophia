@@ -1,0 +1,22 @@
+name = "demosophiaapi"
+account_id = "946dffde51fe706a1a8b8ff26dc469e3"
+main = "src/index.ts"
+compatibility_date = "2026-08-20"
+workers_dev = true
+preview_urls = false
+
+[dev]
+port = 8791
+ip = "127.0.0.1"
+
+[assets]
+directory = "./dist"
+binding = "ASSETS"
+run_worker_first = ["/health", "/api/*"]
+
+[vars]
+ENVIRONMENT = "production"
+OPENROUTER_MODEL = "openrouter/free"
+
+[observability]
+enabled = true
